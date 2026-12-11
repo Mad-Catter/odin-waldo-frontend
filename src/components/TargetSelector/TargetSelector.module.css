@@ -1,0 +1,32 @@
+.container {
+	display: flex;
+	flex-direction: column;
+	min-width: 100px;
+	position: absolute;
+	top: 0px;
+	left: 0px;
+	background-color: gray;
+	z-index: 51111111111;
+}
+
+.row {
+	display: flex;
+	align-items: center;
+	cursor: pointer;
+}
+.row:disabled {
+	background-color: var(--green-overlay);
+	cursor: revert;
+}
+
+.row img {
+	width: 50px;
+}
+.row p {
+	font-size: 1.5rem;
+}
+.textDiv {
+	display: flex;
+	justify-content: center;
+	width: 100%;
+}

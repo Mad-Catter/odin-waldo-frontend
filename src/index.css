@@ -1,4 +1,5 @@
 :root {
+	--green-overlay: hsla(133, 64%, 47%, 0.575);
 }
 
 * {

@@ -6,3 +6,7 @@ This shouldn't be a problem in actual play, but in this current testing it may p
 Testing should be done but i should track what I am porting to backend.
 
 I could just keep up with this singular image, but keeping everything modular to add new images later on might be useful.
+
+Todo: {
+
+}

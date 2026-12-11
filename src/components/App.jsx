@@ -1,49 +1,31 @@
 import { useState } from 'react';
-import './App.css';
+import style from './App.module.css';
 import { startingTargetState, image } from '../maps/worldwide-hike';
 import GreenOverlay from './GreenOverlay/GreenOverlay';
-
+import TargetSelector from './TargetSelector/TargetSelector';
 function App() {
 	const [targets, setTargets] = useState(startingTargetState);
-
-	function checkResults(clickCoords, targetCoords) {
-		if (
-			clickCoords.x >= targetCoords.topLeft.x &&
-			clickCoords.x <= targetCoords.bottomRight.x &&
-			clickCoords.y >= targetCoords.topLeft.y &&
-			clickCoords.y <= targetCoords.bottomRight.y
-		) {
-			return true;
-		} else {
-			return false;
-		}
-	}
+	const [clickInfo, setClickInfo] = useState(null);
 
 	return (
 		<>
 			<div
-				className="container"
-				style={{ position: 'relative' }}
+				className={style.container}
 				onClick={(e) => {
-					const rect = e.currentTarget.getBoundingClientRect();
-					const results = {
-						x: (e.clientX - rect.left) / rect.width,
-						y: (e.clientY - rect.top) / rect.height,
-					};
-					for (const target of targets) {
-						const found = checkResults(results, target);
-						if (found) {
-							console.log('You found ' + target.name + '!');
-							setTargets(
-								targets.map((stateTarget) =>
-									stateTarget.name === target.name ? { ...stateTarget, found: true } : stateTarget,
-								),
-							);
-						}
-					}
+					console.log(e);
+					setClickInfo({
+						clientX: e.clientX,
+						clientY: e.clientY,
+						pageX: e.pageX,
+						pageY: e.pageY,
+						pageRect: e.currentTarget.getBoundingClientRect(),
+					});
 				}}
 			>
 				<img src={image} alt="" />
+				{clickInfo && (
+					<TargetSelector targets={targets} setTargets={setTargets} clickInfo={clickInfo} setClickInfo={setClickInfo} />
+				)}
 				{targets.map((target) => {
 					return target.found && <GreenOverlay target={target} key={target.name} />;
 				})}

@@ -1,4 +1,4 @@
 .greenOverlay {
-	background-color: hsla(133, 64%, 47%, 0.575);
+	background-color: var(--green-overlay);
 	position: absolute;
 }
