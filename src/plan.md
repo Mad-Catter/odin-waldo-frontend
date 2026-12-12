@@ -8,5 +8,25 @@ Testing should be done but i should track what I am porting to backend.
 I could just keep up with this singular image, but keeping everything modular to add new images later on might be useful.
 
 Todo: {
+    victory menu {
+        Needs to be able to sign their name
 
+    }
+    main width? {
+
+    }
+    character selection {
+        needs to be made on click {
+            absolute position relative to the cursor {
+                if it would go off the screen, it needs to have flipped numbers.
+            }
+        }
+        Made based off of each character head {
+
+        }
+        {
+            Notification if they guess wrong
+        }
+    }
+    starting menu
 }
