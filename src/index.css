@@ -1,5 +1,9 @@
 :root {
 	--green-overlay: hsla(133, 64%, 47%, 0.575);
+	--dark-red: hsl(0, 58%, 33%);
+	--darker-red: hsl(0, 71%, 19%);
+	--dark-green: hsl(147, 77%, 25%);
+	--darker-green: hsl(148, 83%, 11%);
 }
 
 * {

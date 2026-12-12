@@ -7,3 +7,9 @@
 	width: 100%;
 	height: auto;
 }
+.containerWrapper {
+	display: flex;
+	align-items: center;
+	min-height: 100vh;
+	background-color: var(--dark-red);
+}

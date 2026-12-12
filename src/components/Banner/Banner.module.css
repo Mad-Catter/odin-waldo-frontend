@@ -1,0 +1,52 @@
+.banner {
+	animation: fadeIn 1s ease-in-out forwards;
+	display: flex;
+	justify-content: center;
+	position: fixed;
+	top: 250px;
+	left: 50%;
+	transform: translateX(-50%);
+	z-index: 1000;
+	padding: 5px;
+	transition: opacity 1s;
+	border: 5px solid;
+	border-radius: 15%;
+	/* pointer-events: none; */
+	cursor: pointer;
+}
+.banner h2 {
+	color: white;
+	font-size: 2rem;
+}
+.incorrect {
+	background-color: var(--dark-red);
+	border-color: var(--darker-red);
+}
+.correct {
+	background-color: var(--dark-green);
+	border-color: var(--darker-green);
+}
+.fadeOut {
+	animation: fadeOut 1s ease-in-out forwards;
+	pointer-events: none;
+}
+.fullOpacity {
+	opacity: 1;
+}
+
+@keyframes fadeIn {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+@keyframes fadeOut {
+	from {
+		opacity: 1;
+	}
+	to {
+		opacity: 0;
+	}
+}

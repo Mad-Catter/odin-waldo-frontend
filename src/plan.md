@@ -16,14 +16,6 @@ Todo: {
 
     }
     character selection {
-        needs to be made on click {
-            absolute position relative to the cursor {
-                if it would go off the screen, it needs to have flipped numbers.
-            }
-        }
-        Made based off of each character head {
-
-        }
         {
             Notification if they guess wrong
         }

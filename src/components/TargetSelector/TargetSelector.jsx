@@ -1,9 +1,11 @@
 import style from './TargetSelector.module.css';
 import { useRef, useState, useLayoutEffect } from 'react';
-export default function TargetSelector({ targets, setTargets, clickInfo, setClickInfo }) {
+export default function TargetSelector({ targets, setTargets, clickInfo, setClickInfo, setBannerStatus }) {
 	const containerRef = useRef(null);
 	const [position, setPosition] = useState({ left: 0, top: 0 });
 
+	// useLayoutEffect is used here so that we can see the size of the container before deciding the offset.
+	// if I used hardcoded numbers, long lists or names would have a chance to overflow off the page.
 	useLayoutEffect(() => {
 		const { width, height } = containerRef.current.getBoundingClientRect();
 
@@ -17,24 +19,27 @@ export default function TargetSelector({ targets, setTargets, clickInfo, setClic
 	}, [clickInfo]);
 
 	function checkResults(target) {
-		console.log(clickInfo.pageRect);
 		const clickCoords = {
 			x: (clickInfo.clientX - clickInfo.pageRect.left) / clickInfo.pageRect.width,
 			y: (clickInfo.clientY - clickInfo.pageRect.top) / clickInfo.pageRect.height,
 		};
+		let status;
 		if (
 			clickCoords.x >= target.topLeft.x &&
 			clickCoords.x <= target.bottomRight.x &&
 			clickCoords.y >= target.topLeft.y &&
 			clickCoords.y <= target.bottomRight.y
 		) {
-			console.log('You found ' + target.name + '!');
+			status = { message: 'You found ' + target.name + '!', found: true };
 			setTargets(
 				targets.map((stateTarget) =>
 					stateTarget.name === target.name ? { ...stateTarget, found: true } : stateTarget,
 				),
 			);
+		} else {
+			status = { message: "Sorry that's not " + target.name + '.', found: false };
 		}
+		setBannerStatus(status);
 		setClickInfo(null);
 	}
 	return (
