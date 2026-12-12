@@ -1,12 +1,20 @@
 import style from './TargetSelector.module.css';
-import { useRef, useEffect, useLayoutEffect } from 'react';
-
+import { useRef, useState, useLayoutEffect } from 'react';
 export default function TargetSelector({ targets, setTargets, clickInfo, setClickInfo }) {
-	// We do not want the target selector to overflow outside of the page.  If the offset would cause it to overflow, we change the position we would give it.
-	// These numbers are chosen arbitrarily.  There would be difficulty with particularly long names, so maybe this should be somehow based off of target selectors width and height.
-	let left =
-		clickInfo.pageX + 145 < clickInfo.pageRect.width ? clickInfo.pageX + 15 + 'px' : clickInfo.pageX - 145 + 'px';
-	let top = clickInfo.pageY - 255 > 0 ? clickInfo.pageY - 275 + 'px' : clickInfo.pageY + 15 + 'px';
+	const containerRef = useRef(null);
+	const [position, setPosition] = useState({ left: 0, top: 0 });
+
+	useLayoutEffect(() => {
+		const { width, height } = containerRef.current.getBoundingClientRect();
+
+		const fitsRight = clickInfo.pageX + 15 + width < clickInfo.pageRect.width;
+		const left = fitsRight ? clickInfo.pageX + 15 : clickInfo.pageX - 15 - width;
+
+		const fitsAbove = clickInfo.pageY - 15 - height > 0;
+		const top = fitsAbove ? clickInfo.pageY - 15 - height : clickInfo.pageY + 15;
+
+		setPosition({ left, top });
+	}, [clickInfo]);
 
 	function checkResults(target) {
 		console.log(clickInfo.pageRect);
@@ -31,7 +39,12 @@ export default function TargetSelector({ targets, setTargets, clickInfo, setClic
 	}
 	return (
 		// The stopPropagation is to prevent the container from moving upon being clicked itself.
-		<div className={style.container} style={{ left: left, top: top }} onClick={(e) => e.stopPropagation()}>
+		<div
+			ref={containerRef}
+			className={style.container}
+			style={{ left: position.left + 'px', top: position.top + 'px' }}
+			onClick={(e) => e.stopPropagation()}
+		>
 			{targets.map((target) => {
 				return (
 					<button
