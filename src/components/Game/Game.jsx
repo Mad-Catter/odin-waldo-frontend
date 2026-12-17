@@ -7,7 +7,9 @@ import EndMenu from '../EndMenu/EndMenu';
 export default function Game({ mapSelection, stopWatch, setShowStartMenu, setShowGame }) {
 	const [targets, setTargets] = useState(mapSelection.startingTargetState);
 	const [clickInfo, setClickInfo] = useState(null);
-	const [bannerStatus, setBannerStatus] = useState(null);
+	// We start with an id of 0 to give the banner a key to be incremented later.
+	// Without a new key each time, the fadeout effect on the banner can have issues spilling over to other banner messages when the original message is dismissed by click.
+	const [bannerStatus, setBannerStatus] = useState({ id: 0 });
 	const allFound = targets.every((target) => target.found);
 	return (
 		<>
@@ -37,13 +39,16 @@ export default function Game({ mapSelection, stopWatch, setShowStartMenu, setSho
 						setTargets={setTargets}
 						clickInfo={clickInfo}
 						setClickInfo={setClickInfo}
+						bannerStatus={bannerStatus}
 						setBannerStatus={setBannerStatus}
 					/>
 				)}
 				{targets.map((target) => {
 					return target.found && <GreenOverlay target={target} key={target.name} />;
 				})}
-				{bannerStatus && <Banner bannerStatus={bannerStatus} setBannerStatus={setBannerStatus} />}
+				{bannerStatus.id !== 0 && (
+					<Banner bannerStatus={bannerStatus} setBannerStatus={setBannerStatus} key={'banner' + bannerStatus.id} />
+				)}
 				{allFound && <EndMenu stopWatch={stopWatch} setShowStartMenu={setShowStartMenu} setShowGame={setShowGame} />}
 			</div>
 		</>

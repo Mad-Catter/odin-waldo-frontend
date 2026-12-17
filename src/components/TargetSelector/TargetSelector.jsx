@@ -1,6 +1,13 @@
 import style from './TargetSelector.module.css';
 import { useRef, useState, useLayoutEffect } from 'react';
-export default function TargetSelector({ targets, setTargets, clickInfo, setClickInfo, setBannerStatus }) {
+export default function TargetSelector({
+	targets,
+	setTargets,
+	clickInfo,
+	setClickInfo,
+	bannerStatus,
+	setBannerStatus,
+}) {
 	const containerRef = useRef(null);
 	const [position, setPosition] = useState({ left: 0, top: 0 });
 
@@ -24,20 +31,21 @@ export default function TargetSelector({ targets, setTargets, clickInfo, setClic
 			y: (clickInfo.clientY - clickInfo.pageRect.top) / clickInfo.pageRect.height,
 		};
 		let status;
+
 		if (
 			clickCoords.x >= target.topLeft.x &&
 			clickCoords.x <= target.bottomRight.x &&
 			clickCoords.y >= target.topLeft.y &&
 			clickCoords.y <= target.bottomRight.y
 		) {
-			status = { message: 'You found ' + target.name + '!', found: true };
+			status = { message: 'You found ' + target.name + '!', found: true, id: bannerStatus.id + 1 };
 			setTargets(
 				targets.map((stateTarget) =>
 					stateTarget.name === target.name ? { ...stateTarget, found: true } : stateTarget,
 				),
 			);
 		} else {
-			status = { message: "Sorry that's not " + target.name + '.', found: false };
+			status = { message: "Sorry that's not " + target.name + '.', found: false, id: bannerStatus.id + 1 };
 		}
 		setBannerStatus(status);
 		setClickInfo(null);

@@ -12,9 +12,5 @@ Todo: {
         Needs to be able to sign their name
 
     }
-    main width? {
-
-    }
-    starting menu
-    Message still hsa fadeout timer effected by prior messages
+    Message still has fadeout timer effected by prior messages
 }

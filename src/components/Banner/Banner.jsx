@@ -3,13 +3,7 @@ import style from './Banner.module.css';
 
 export default function Banner({ bannerStatus }) {
 	const [fadeOut, setFadeOut] = useState(false);
-	const [prevStatus, setPrevStatus] = useState(bannerStatus);
-	// This resets the fadeOut status each time, so that a new message will cancel any current fading out animation.
-	if (bannerStatus !== prevStatus) {
-		setPrevStatus(bannerStatus);
-		setFadeOut(false);
-	}
-	// This useEffect adds a fadeOut effect.
+
 	useEffect(() => {
 		const timer = setTimeout(() => {
 			setFadeOut(true);

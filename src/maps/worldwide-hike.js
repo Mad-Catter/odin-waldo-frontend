@@ -1,9 +1,9 @@
-import image from '../assets/limited-edit.jpg';
-import waldoHead from '../assets/waldo-head.jpg';
-import odlawHead from '../assets/odlaw-head.jpg';
-import wandaHead from '../assets/wanda-head.jpg';
-import wizardHead from '../assets/wizard-head.jpg';
-import woofHead from '../assets/woof-head.jpg';
+import image from '../assets/worldwide-hike-assets/worldwide-hike.jpg';
+import waldoHead from '../assets/worldwide-hike-assets/character-heads/waldo-head.jpg';
+import odlawHead from '../assets/worldwide-hike-assets/character-heads/odlaw-head.jpg';
+import wandaHead from '../assets/worldwide-hike-assets/character-heads/wanda-head.jpg';
+import wizardHead from '../assets/worldwide-hike-assets/character-heads/wizard-head.jpg';
+import woofHead from '../assets/worldwide-hike-assets/character-heads/woof-head.jpg';
 
 class Target {
 	found = false;
