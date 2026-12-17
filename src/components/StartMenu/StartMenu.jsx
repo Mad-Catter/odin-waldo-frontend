@@ -1,5 +1,5 @@
 import style from './StartMenu.module.css';
-export default function StartMenu({ maps, mapSelection, setMapSelection, setShowStartMenu, setShowGame }) {
+export default function StartMenu({ maps, mapSelection, setMapSelection, setShowStartMenu, setShowGame, stopWatch }) {
 	return (
 		<div className={style.menu}>
 			<h1>Choose your map:</h1>
@@ -21,6 +21,7 @@ export default function StartMenu({ maps, mapSelection, setMapSelection, setShow
 			<button
 				type="button"
 				onClick={() => {
+					stopWatch.start();
 					setShowStartMenu(false);
 					setShowGame(true);
 				}}

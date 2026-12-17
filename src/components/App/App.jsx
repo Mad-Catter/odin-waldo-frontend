@@ -3,6 +3,7 @@ import style from './App.module.css';
 import { map } from '../../maps/worldwide-hike';
 import Game from '../Game/Game';
 import StartMenu from '../StartMenu/StartMenu';
+import { useStopwatch } from 'react-timer-hook';
 function App() {
 	// Change maps to a loader or fetch function of some kind when the backend is up
 	const map2 = { ...map, id: 2 };
@@ -16,6 +17,7 @@ function App() {
 	const [mapSelection, setMapSelection] = useState(maps[0]);
 	const [showStartMenu, setShowStartMenu] = useState(true);
 	const [showGame, setShowGame] = useState(false);
+	const stopWatch = useStopwatch({});
 	return (
 		<>
 			<div className={style.containerWrapper}>
@@ -26,9 +28,17 @@ function App() {
 						setMapSelection={setMapSelection}
 						setShowStartMenu={setShowStartMenu}
 						setShowGame={setShowGame}
+						stopWatch={stopWatch}
 					/>
 				)}
-				{showGame && <Game mapSelection={mapSelection} />}
+				{showGame && (
+					<Game
+						mapSelection={mapSelection}
+						stopWatch={stopWatch}
+						setShowStartMenu={setShowStartMenu}
+						setShowGame={setShowGame}
+					/>
+				)}
 			</div>
 		</>
 	);

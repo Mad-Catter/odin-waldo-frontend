@@ -1,0 +1,33 @@
+.menu {
+	border: 5px solid var(--selected-gold);
+	border-radius: 5%;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	background-color: var(--darker-red);
+	padding: 15px;
+
+	position: fixed;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+}
+.menu h1 {
+	color: white;
+	padding: 5px;
+	font-size: 3rem;
+}
+.menu p {
+	color: white;
+	font-size: 1.5rem;
+}
+.returnButton {
+	font-size: 1.5rem;
+	margin: 15px;
+	cursor: pointer;
+	background-color: var(--dark-red);
+	color: white;
+	border: 3px solid var(--selected-gold);
+	padding: 10px;
+	border-radius: 50px;
+}

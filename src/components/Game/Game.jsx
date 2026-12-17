@@ -3,10 +3,12 @@ import GreenOverlay from '../GreenOverlay/GreenOverlay';
 import TargetSelector from '../TargetSelector/TargetSelector';
 import Banner from '../Banner/Banner';
 import style from './Game.module.css';
-export default function Game({ mapSelection }) {
+import EndMenu from '../EndMenu/EndMenu';
+export default function Game({ mapSelection, stopWatch, setShowStartMenu, setShowGame }) {
 	const [targets, setTargets] = useState(mapSelection.startingTargetState);
 	const [clickInfo, setClickInfo] = useState(null);
 	const [bannerStatus, setBannerStatus] = useState(null);
+	const allFound = targets.every((target) => target.found);
 	return (
 		<>
 			<div
@@ -22,7 +24,14 @@ export default function Game({ mapSelection }) {
 				}}
 			>
 				<img src={mapSelection.img} alt="" />
-				{clickInfo && (
+				<div className={style.stopWatchContainer}>
+					{stopWatch.minutes !== 0 && <span>{stopWatch.minutes}:</span>}
+					<span>
+						{stopWatch.seconds < 10 && '0'}
+						{stopWatch.seconds}
+					</span>
+				</div>
+				{clickInfo && !allFound && (
 					<TargetSelector
 						targets={targets}
 						setTargets={setTargets}
@@ -35,6 +44,7 @@ export default function Game({ mapSelection }) {
 					return target.found && <GreenOverlay target={target} key={target.name} />;
 				})}
 				{bannerStatus && <Banner bannerStatus={bannerStatus} setBannerStatus={setBannerStatus} />}
+				{allFound && <EndMenu stopWatch={stopWatch} setShowStartMenu={setShowStartMenu} setShowGame={setShowGame} />}
 			</div>
 		</>
 	);
