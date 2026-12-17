@@ -15,10 +15,6 @@ Todo: {
     main width? {
 
     }
-    character selection {
-        {
-            Notification if they guess wrong
-        }
-    }
     starting menu
+    Message still hsa fadeout timer effected by prior messages
 }

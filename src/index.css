@@ -4,10 +4,15 @@
 	--darker-red: hsl(0, 71%, 19%);
 	--dark-green: hsl(147, 77%, 25%);
 	--darker-green: hsl(148, 83%, 11%);
+	--selected-gold: hsl(51, 87%, 37%);
 }
-
+@font-face {
+	font-family: 'Walter Turncoat';
+	src: url('./assets/fonts/WalterTurncoat-Regular.ttf');
+}
 * {
 	padding: 0;
 	margin: 0;
 	box-sizing: border-box;
+	font-family: 'Walter Turncoat', sans-serif;
 }

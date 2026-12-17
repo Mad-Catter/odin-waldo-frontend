@@ -1,0 +1,53 @@
+.menu {
+	border: 5px solid black;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	background-color: var(--darker-red);
+	max-width: 70%;
+}
+.menu h1 {
+	color: white;
+	padding: 5px;
+	font-size: 3rem;
+}
+.mapGrid {
+	display: grid;
+	grid-template-columns: 1fr 1fr 1fr;
+	max-height: 500px;
+	overflow-y: auto;
+	padding: 15px;
+	gap: 15px;
+}
+.map {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+.map:hover {
+	background-color: var(--dark-red);
+	cursor: pointer;
+}
+.map.selected {
+	border: 5px solid var(--selected-gold);
+	background-color: var(--dark-red);
+}
+.map p {
+	color: white;
+	font-weight: bold;
+	font-size: 2rem;
+}
+.map img {
+	width: 100%;
+}
+
+.startButton {
+	font-size: 3rem;
+	margin: 15px;
+	cursor: pointer;
+	background-color: var(--dark-red);
+	color: white;
+	border: 3px solid var(--selected-gold);
+	padding: 10px;
+	border-radius: 50px;
+}
