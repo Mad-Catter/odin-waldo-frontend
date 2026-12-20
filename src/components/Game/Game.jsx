@@ -47,7 +47,8 @@ export default function Game({ gameMap, stopWatch, setShowStartMenu, setShowGame
 					/>
 				)}
 				{targets.map((target) => {
-					return target.topLeft && <GreenOverlay target={target} key={target.name} />;
+					// A target's topLeft property is only available when the target has been found
+					return target.topLeft && <GreenOverlay target={target} key={'overlay' + target.name} />;
 				})}
 				{bannerStatus.id !== 0 && (
 					<Banner bannerStatus={bannerStatus} setBannerStatus={setBannerStatus} key={'banner' + bannerStatus.id} />
