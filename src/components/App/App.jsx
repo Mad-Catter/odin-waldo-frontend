@@ -1,23 +1,26 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import style from './App.module.css';
-import { map } from '../../maps/worldwide-hike';
 import Game from '../Game/Game';
 import StartMenu from '../StartMenu/StartMenu';
 import { useStopwatch } from 'react-timer-hook';
 function App() {
-	// Change maps to a loader or fetch function of some kind when the backend is up
-	const map2 = { ...map, id: 2 };
-	const map3 = { ...map, id: 3 };
-	const map4 = { ...map, id: 4 };
-	const map5 = { ...map, id: 5 };
-	const map6 = { ...map, id: 6 };
-	const map8 = { ...map, id: 7 };
-	const map7 = { ...map, id: 8 };
-	const maps = [map, map2, map3, map4, map5, map6, map7, map8];
-	const [mapSelection, setMapSelection] = useState(maps[0]);
+	const [maps, setMaps] = useState([]);
+	// mapSelection is the map selected in the start menu, gameMap is the data of the map used in the game.
+	const [mapSelection, setMapSelection] = useState(null);
+	const [gameMap, setGameMap] = useState(null);
 	const [showStartMenu, setShowStartMenu] = useState(true);
 	const [showGame, setShowGame] = useState(false);
 	const stopWatch = useStopwatch({});
+	useEffect(() => {
+		const fetchData = async () => {
+			const url = import.meta.env.VITE_API_URL;
+			const response = await fetch(url);
+			const json = await response.json();
+			setMaps(json);
+			setMapSelection(json[0]);
+		};
+		fetchData();
+	}, []);
 	return (
 		<>
 			<div className={style.containerWrapper}>
@@ -28,16 +31,12 @@ function App() {
 						setMapSelection={setMapSelection}
 						setShowStartMenu={setShowStartMenu}
 						setShowGame={setShowGame}
+						setGameMap={setGameMap}
 						stopWatch={stopWatch}
 					/>
 				)}
 				{showGame && (
-					<Game
-						mapSelection={mapSelection}
-						stopWatch={stopWatch}
-						setShowStartMenu={setShowStartMenu}
-						setShowGame={setShowGame}
-					/>
+					<Game gameMap={gameMap} stopWatch={stopWatch} setShowStartMenu={setShowStartMenu} setShowGame={setShowGame} />
 				)}
 			</div>
 		</>

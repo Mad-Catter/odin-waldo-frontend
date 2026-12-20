@@ -4,13 +4,14 @@ import TargetSelector from '../TargetSelector/TargetSelector';
 import Banner from '../Banner/Banner';
 import style from './Game.module.css';
 import EndMenu from '../EndMenu/EndMenu';
-export default function Game({ mapSelection, stopWatch, setShowStartMenu, setShowGame }) {
-	const [targets, setTargets] = useState(mapSelection.startingTargetState);
+export default function Game({ gameMap, stopWatch, setShowStartMenu, setShowGame }) {
+	const [targets, setTargets] = useState(gameMap.targets);
 	const [clickInfo, setClickInfo] = useState(null);
 	// We start with an id of 0 to give the banner a key to be incremented later.
 	// Without a new key each time, the fadeout effect on the banner can have issues spilling over to other banner messages when the original message is dismissed by click.
 	const [bannerStatus, setBannerStatus] = useState({ id: 0 });
-	const allFound = targets.every((target) => target.found);
+	const [scoreboard, setScoreboard] = useState(false);
+	const [highScore, setHighScore] = useState(false);
 	return (
 		<>
 			<div
@@ -25,7 +26,7 @@ export default function Game({ mapSelection, stopWatch, setShowStartMenu, setSho
 					});
 				}}
 			>
-				<img src={mapSelection.img} alt="" />
+				<img src={gameMap.image} alt={gameMap.name} />
 				<div className={style.stopWatchContainer}>
 					{stopWatch.minutes !== 0 && <span>{stopWatch.minutes}:</span>}
 					<span>
@@ -33,7 +34,7 @@ export default function Game({ mapSelection, stopWatch, setShowStartMenu, setSho
 						{stopWatch.seconds}
 					</span>
 				</div>
-				{clickInfo && !allFound && (
+				{clickInfo && !scoreboard && (
 					<TargetSelector
 						targets={targets}
 						setTargets={setTargets}
@@ -41,15 +42,28 @@ export default function Game({ mapSelection, stopWatch, setShowStartMenu, setSho
 						setClickInfo={setClickInfo}
 						bannerStatus={bannerStatus}
 						setBannerStatus={setBannerStatus}
+						setScoreboard={setScoreboard}
+						setHighScore={setHighScore}
 					/>
 				)}
 				{targets.map((target) => {
-					return target.found && <GreenOverlay target={target} key={target.name} />;
+					return target.topLeft && <GreenOverlay target={target} key={target.name} />;
 				})}
 				{bannerStatus.id !== 0 && (
 					<Banner bannerStatus={bannerStatus} setBannerStatus={setBannerStatus} key={'banner' + bannerStatus.id} />
 				)}
-				{allFound && <EndMenu stopWatch={stopWatch} setShowStartMenu={setShowStartMenu} setShowGame={setShowGame} />}
+				{scoreboard && (
+					<EndMenu
+						stopWatch={stopWatch}
+						setShowStartMenu={setShowStartMenu}
+						setShowGame={setShowGame}
+						scoreboard={scoreboard}
+						setScoreboard={setScoreboard}
+						highScore={highScore}
+						setHighScore={setHighScore}
+						gameMap={gameMap}
+					/>
+				)}
 			</div>
 		</>
 	);

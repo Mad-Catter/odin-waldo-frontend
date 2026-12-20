@@ -17,9 +17,59 @@
 	padding: 5px;
 	font-size: 3rem;
 }
+
+.scoreboard {
+	width: 100%;
+	border: 3px solid var(--selected-gold);
+}
+.scoreboardTitle {
+	border-bottom: 3px solid var(--selected-gold);
+	text-align: center;
+}
+.scoreboard * {
+	padding: 8px;
+}
+
+.scoreboard > *:nth-child(even) {
+	background-color: var(--dark-red);
+}
+.scoreboard > *:nth-child(odd) {
+	background-color: var(--darker-red);
+}
+.scoreboard h2 {
+	color: white;
+	text-align: center;
+}
+.score {
+	display: flex;
+	justify-content: space-around;
+}
 .menu p {
 	color: white;
 	font-size: 1.5rem;
+}
+
+.menu label {
+	color: white;
+	font-size: 1.5rem;
+}
+.menu input {
+	font-size: 1.5rem;
+}
+.menu form button {
+	font-size: 1.5rem;
+	cursor: pointer;
+	background-color: var(--dark-red);
+	color: white;
+	border: 3px solid var(--selected-gold);
+	padding: 3px;
+	border-radius: 10px;
+	margin-left: 15px;
+}
+.inputNButton {
+	display: flex;
+	justify-content: center;
+	padding: 15px;
 }
 .returnButton {
 	font-size: 1.5rem;

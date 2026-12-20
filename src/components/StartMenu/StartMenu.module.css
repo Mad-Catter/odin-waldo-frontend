@@ -19,6 +19,12 @@
 	padding: 15px;
 	gap: 15px;
 }
+.mapGrid h2 {
+	color: white;
+	grid-column: 1 / -1;
+	text-align: center;
+	font-size: 3rem;
+}
 .map {
 	display: flex;
 	flex-direction: column;

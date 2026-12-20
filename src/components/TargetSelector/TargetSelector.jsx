@@ -1,5 +1,6 @@
 import style from './TargetSelector.module.css';
 import { useRef, useState, useLayoutEffect } from 'react';
+import { jwtDecode } from 'jwt-decode';
 export default function TargetSelector({
 	targets,
 	setTargets,
@@ -7,6 +8,8 @@ export default function TargetSelector({
 	setClickInfo,
 	bannerStatus,
 	setBannerStatus,
+	setScoreboard,
+	setHighScore,
 }) {
 	const containerRef = useRef(null);
 	const [position, setPosition] = useState({ left: 0, top: 0 });
@@ -25,25 +28,38 @@ export default function TargetSelector({
 		setPosition({ left, top });
 	}, [clickInfo]);
 
-	function checkResults(target) {
+	async function checkResults(target) {
 		const clickCoords = {
 			x: (clickInfo.clientX - clickInfo.pageRect.left) / clickInfo.pageRect.width,
 			y: (clickInfo.clientY - clickInfo.pageRect.top) / clickInfo.pageRect.height,
 		};
 		let status;
+		const url = import.meta.env.VITE_API_URL + '/guess';
+		const token = localStorage.getItem('token');
+		const response = await fetch(url, {
+			method: 'POST',
+			headers: {
+				Authorization: `Bearer ${token}`,
+				'Content-Type': 'application/json',
+			},
+			body: JSON.stringify({
+				clickCoords: clickCoords,
+				targetId: target.id,
+			}),
+		});
+		const json = await response.json();
 
-		if (
-			clickCoords.x >= target.topLeft.x &&
-			clickCoords.x <= target.bottomRight.x &&
-			clickCoords.y >= target.topLeft.y &&
-			clickCoords.y <= target.bottomRight.y
-		) {
+		if (json.message === 'success' || json.message === 'victory') {
 			status = { message: 'You found ' + target.name + '!', found: true, id: bannerStatus.id + 1 };
-			setTargets(
-				targets.map((stateTarget) =>
-					stateTarget.name === target.name ? { ...stateTarget, found: true } : stateTarget,
-				),
-			);
+			localStorage.setItem('token', json.token);
+			const decodedToken = jwtDecode(json.token);
+			setTargets(decodedToken.targets);
+			if (json.message === 'victory') {
+				setScoreboard(json.times);
+				if (decodedToken.highScore) {
+					setHighScore(true);
+				}
+			}
 		} else {
 			status = { message: "Sorry that's not " + target.name + '.', found: false, id: bannerStatus.id + 1 };
 		}
@@ -63,11 +79,11 @@ export default function TargetSelector({
 					<button
 						type="button"
 						className={style.row}
-						disabled={target.found}
+						disabled={target.topLeft}
 						onClick={() => checkResults(target)}
 						key={'head' + target.name}
 					>
-						<img src={target.head} alt="" />
+						<img src={target.head} alt={target.name} />
 						<div className={style.textDiv}>
 							<p>{target.name}</p>
 						</div>
